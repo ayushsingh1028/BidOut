@@ -1,8 +1,10 @@
 # Online Bidding System — MERN Stack
+A full-stack **Online Auction & Bidding Platform** built with the **MERN Stack (MongoDB, Express.js, React.js, Node.js)**. The platform enables users to register as Customers, Sellers, or Delivery Personnel, browse live, upcoming, and half-price clearance auctions, place wallet-backed bids in real time, track orders and deliveries, and use AI-powered features including a shopping assistant chatbot, price prediction, and personalized auction recommendations.
+
 ## Submission Links
 - **Public GitHub Repository**: https://github.com/ayushsingh1028/BidOut
 - **Live Vercel Deployment**: https://bidout-chi.vercel.app
-- **Demo Video / Screenshots**:
+- **Demo Video / Screenshots**:- https://drive.google.com/file/d/1QNuhkOUpYnXhIyKI6vfnBi_hUEnYOLlt/view?usp=sharing
 <img width="959" height="595" alt="Screenshot 2026-12-11 231813" src="https://github.com/user-attachments/assets/55fd3ea4-c3d2-435f-887f-14f847f30a60" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231827" src="https://github.com/user-attachments/assets/a0073e79-39df-478c-a220-d0cff05a192d" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231842" src="https://github.com/user-attachments/assets/c47ab64e-c309-4587-9f54-ac527773ba91" />
@@ -13,9 +15,6 @@
 <img width="959" height="599" alt="Screenshot 2026-12-11 232040" src="https://github.com/user-attachments/assets/88c1c52b-3ce3-498c-8962-81e942f8e015" />
 <img width="959" height="596" alt="Screenshot 2026-12-11 232101" src="https://github.com/user-attachments/assets/8fba7f5d-91b6-4929-9093-e524c8500f2e" />
 <img width="923" height="595" alt="Screenshot 2026-12-11 232120" src="https://github.com/user-attachments/assets/c04b3a41-f911-4857-aaae-d14e3132808a" />
-
-A full-stack **Online Auction & Bidding Platform** built with the **MERN Stack (MongoDB, Express.js, React.js, Node.js)**. The platform enables users to register as Customers, Sellers, or Delivery Personnel, browse live, upcoming, and half-price clearance auctions, place wallet-backed bids in real time, track orders and deliveries, and use AI-powered features including a shopping assistant chatbot, price prediction, and personalized auction recommendations.
-
 ---
 
 ## Table of Contents
