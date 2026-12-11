@@ -33,7 +33,7 @@ In today's digital marketplace, buying and selling secondhand or high-value good
 1. **Sell & Buy From Home Without Middlemen**: Anyone can register as a Seller or Customer, list products with multi-image uploads and AI-assisted price predictions, and participate in live auctions without stepping out.
 2. **Fraud-Resistant Wallet-Backed Bidding**: Every bid is validated server-side against both the product's minimum reserve price and the bidder's verified digital wallet balance (topped up via Razorpay), eliminating fake or unfunded bids.
 3. **Automated Auction Settlement & Ledger**: A scheduled background worker runs every 60 seconds to close expired auctions, award the highest valid bidder, generate an e-commerce order, and atomically transfer funds between buyer and seller with full `WalletTransaction` audit logs.
-4. **End-to-End Delivery & Second-Chance Clearance**: Sellers assign dedicated delivery personnel to track orders from `Pending` to `Delivered`, while unsold items transition to `Pending Clearance` so sellers can re-list them at 50% off for 48 hours.
+4. **End-to-End Delivery & Second-Chance Clearance**: Sellers assign dedicated delivery personnel to track orders from `Pending` to `Delivered`, while unsold items transition to `Pending Clearance` so sellers can re-list them at 50% off for 7 days.
 
 ---
 
@@ -49,7 +49,7 @@ In today's digital marketplace, buying and selling secondhand or high-value good
 - **Live, Upcoming & Clearance Auctions**:
   - Live auctions with countdown timers (`Available`)
   - Upcoming auctions with scheduled launch countdowns (`Upcoming`)
-  - Half-price clearance re-listing (`Pending Clearance` → `Clearance`)
+  - Half-price clearance re-listing (`Pending Clearance` → `Clearance` for 7 days)
 - **Multi-Image Upload & Serving**: Sellers upload up to 3 product images via `Multer` (`/api/product/add`, `/api/product/:productImageName`).
 - **Seller Analytics Dashboard** (`/api/product/seller/dashboard/analytics`): Live, clearance, pending clearance, sold, unsold counts, and total revenue.
 

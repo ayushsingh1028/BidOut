@@ -379,7 +379,7 @@ router.put('/approve/clearance', async (req, res, next) => {
 
     product.price = Number((product.price / 2).toFixed(2));
     product.status = ProductStatus.CLEARANCE;
-    product.endDate = String(Date.now() + 86400000 * 2);
+    product.endDate = String(Date.now() + 86400000 * 7);
     await product.save();
 
     return res.status(200).json({ success: true, responseMessage: 'Product moved to clearance at half price!' });
