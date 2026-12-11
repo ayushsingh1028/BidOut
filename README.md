@@ -28,8 +28,6 @@ A full-stack **Online Auction & Bidding Platform** built with the **MERN Stack (
 - [Testing & Known Limitations](#testing--known-limitations)
 - [Screenshots & Demonstration](#screenshots--demonstration)
 - [AI Development Experience (Code0 VS Code Extension)](#ai-development-experience-code0-vs-code-extension)
-- [Submission Links](#submission-links)
-
 ---
 
 ## Problem Statement & Solution
