@@ -68,9 +68,21 @@ const seed = async () => {
   if (categoryCount === 0) {
     const cats = await Category.insertMany([
       { name: 'Electronics', description: 'Smartphones, laptops, cameras, and gadgets', status: CategoryStatus.ACTIVE },
-      { name: 'Watches', description: 'Luxury and vintage wristwatches', status: CategoryStatus.ACTIVE },
-      { name: 'Art & Collectibles', description: 'Paintings, sculptures, and rare collectibles', status: CategoryStatus.ACTIVE },
+      { name: 'Collectibles', description: 'Rare coins, trading cards, comics, and memorabilia', status: CategoryStatus.ACTIVE },
+      { name: 'Watches & Luxury', description: 'Luxury timepieces and certified pre-owned watches', status: CategoryStatus.ACTIVE },
+      { name: 'Art & Antiques', description: 'Fine paintings, sculptures, and antique pieces', status: CategoryStatus.ACTIVE },
+      { name: 'Jewelry & Gemstones', description: 'Fine jewelry, diamond rings, and precious gemstones', status: CategoryStatus.ACTIVE },
+      { name: 'Vehicles & Automotive', description: 'Classic cars, luxury sedans, and motorcycles', status: CategoryStatus.ACTIVE },
+      { name: 'Real Estate & Property', description: 'Luxury villas, penthouses, and investment properties', status: CategoryStatus.ACTIVE },
       { name: 'Home & Furniture', description: 'Antique and modern furniture pieces', status: CategoryStatus.ACTIVE },
+      { name: 'Mobile', description: 'Smartphones, 5G devices, and mobile accessories', status: CategoryStatus.ACTIVE },
+      { name: 'Laptop', description: 'Ultrabooks, gaming laptops, and workstations', status: CategoryStatus.ACTIVE },
+      { name: 'Fashion & Lifestyle', description: 'Apparel, footwear, bags, and accessories', status: CategoryStatus.ACTIVE },
+      { name: 'Home & Kitchen', description: 'Kitchen appliances, cookware, and smart home gear', status: CategoryStatus.ACTIVE },
+      { name: 'Sports & Fitness', description: 'Gym equipment, cycling, and outdoor gear', status: CategoryStatus.ACTIVE },
+      { name: 'Books & Stationery', description: 'Rare editions, bestsellers, and luxury pens', status: CategoryStatus.ACTIVE },
+      { name: 'Industrial & Tools', description: 'Power tools, machinery, and workshop equipment', status: CategoryStatus.ACTIVE },
+      { name: 'Beauty and personal Care', description: 'Skincare, haircare, fragrances, and grooming', status: CategoryStatus.ACTIVE },
     ]);
     console.log('Seeded Categories:', cats.length);
   }
