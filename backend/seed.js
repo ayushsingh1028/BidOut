@@ -73,31 +73,6 @@ const seed = async () => {
       { name: 'Home & Furniture', description: 'Antique and modern furniture pieces', status: CategoryStatus.ACTIVE },
     ]);
     console.log('Seeded Categories:', cats.length);
-
-    const futureEnd = String(Date.now() + 7 * 24 * 60 * 60 * 1000);
-    await Product.insertMany([
-      {
-        name: 'Vintage Mechanical Chronograph',
-        description: 'Classic stainless steel mechanical watch in mint condition.',
-        price: 12000,
-        category: cats[1]._id,
-        quantity: 1,
-        status: ProductStatus.AVAILABLE,
-        endDate: futureEnd,
-        seller: seller._id,
-      },
-      {
-        name: 'Mirrorless 4K Camera Kit',
-        description: '24MP mirrorless camera with 35mm f/1.8 prime lens.',
-        price: 35000,
-        category: cats[0]._id,
-        quantity: 1,
-        status: ProductStatus.AVAILABLE,
-        endDate: futureEnd,
-        seller: seller._id,
-      },
-    ]);
-    console.log('Seeded sample Products');
   }
 
   console.log('Seed complete.');
