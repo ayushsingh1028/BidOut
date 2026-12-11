@@ -1,8 +1,10 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
+const ProductImage = require('../models/ProductImage');
 const Category = require('../models/Category');
 const User = require('../models/User');
 const { ProductStatus } = require('../config/constants');
@@ -34,6 +36,18 @@ const imageFields = upload.fields([
   { name: 'image3', maxCount: 1 },
 ]);
 
+const saveImageToDb = async (file) => {
+  if (!file || !file.buffer) return '';
+  const ext = path.extname(file.originalname || '').toLowerCase() || '.jpg';
+  const filename = `${crypto.randomUUID().replace(/-/g, '')}${ext}`;
+  await ProductImage.create({
+    filename,
+    contentType: file.mimetype || 'image/jpeg',
+    data: file.buffer,
+  });
+  return filename;
+};
+
 // POST /api/product/add
 router.post('/add', imageFields, async (req, res, next) => {
   try {
@@ -53,9 +67,11 @@ router.post('/add', imageFields, async (req, res, next) => {
     }
 
     const files = req.files || {};
-    const image1 = files.image1?.[0]?.filename || '';
-    const image2 = files.image2?.[0]?.filename || '';
-    const image3 = files.image3?.[0]?.filename || '';
+    const [image1, image2, image3] = await Promise.all([
+      saveImageToDb(files.image1?.[0]),
+      saveImageToDb(files.image2?.[0]),
+      saveImageToDb(files.image3?.[0]),
+    ]);
 
     await Product.create({
       name,
@@ -129,14 +145,20 @@ router.put('/update/image', imageFields, async (req, res, next) => {
       return res.status(404).json({ success: false, responseMessage: 'Product not found' });
     }
 
-    const oldImages = [product.image1, product.image2, product.image3];
-    product.image1 = files.image1[0].filename;
-    product.image2 = files.image2[0].filename;
-    product.image3 = files.image3[0].filename;
+    const oldImages = [product.image1, product.image2, product.image3].filter(Boolean);
+    const [image1, image2, image3] = await Promise.all([
+      saveImageToDb(files.image1[0]),
+      saveImageToDb(files.image2[0]),
+      saveImageToDb(files.image3[0]),
+    ]);
+    product.image1 = image1;
+    product.image2 = image2;
+    product.image3 = image3;
     await product.save();
 
-    for (const img of oldImages) {
-      if (img) {
+    if (oldImages.length > 0) {
+      await ProductImage.deleteMany({ filename: { $in: oldImages } });
+      for (const img of oldImages) {
         const p = path.join(uploadDir, path.basename(img));
         if (fs.existsSync(p)) fs.unlink(p, () => {});
       }
@@ -417,17 +439,28 @@ router.get('/seller/dashboard/analytics', async (req, res, next) => {
 });
 
 // GET /api/product/:productImageName (must be last!)
-router.get('/:productImageName', (req, res) => {
-  const safeName = path.basename(req.params.productImageName);
-  const localPath = path.join(uploadDir, safeName);
-  if (fs.existsSync(localPath)) {
-    return res.sendFile(localPath);
+router.get('/:productImageName', async (req, res, next) => {
+  try {
+    const safeName = path.basename(req.params.productImageName);
+    const dbImage = await ProductImage.findOne({ filename: safeName });
+    if (dbImage && dbImage.data) {
+      res.set('Content-Type', dbImage.contentType || 'image/jpeg');
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.status(200).send(dbImage.data);
+    }
+
+    const localPath = path.join(uploadDir, safeName);
+    if (fs.existsSync(localPath)) {
+      return res.sendFile(localPath);
+    }
+    const fallbackPath = path.join(FALLBACK_IMAGE_DIR, safeName);
+    if (fs.existsSync(fallbackPath)) {
+      return res.sendFile(fallbackPath);
+    }
+    return res.status(404).json({ success: false, responseMessage: 'Image not found' });
+  } catch (err) {
+    next(err);
   }
-  const fallbackPath = path.join(FALLBACK_IMAGE_DIR, safeName);
-  if (fs.existsSync(fallbackPath)) {
-    return res.sendFile(fallbackPath);
-  }
-  return res.status(404).json({ success: false, responseMessage: 'Image not found' });
 });
 
 module.exports = router;
