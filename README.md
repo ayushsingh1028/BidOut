@@ -164,7 +164,7 @@ online-bidding-system/
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-public-github-repo-url>
+git clone https://github.com/ayushsingh1028/BidOut.git
 cd online-bidding-system
 ```
 
