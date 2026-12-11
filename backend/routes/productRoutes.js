@@ -7,6 +7,7 @@ const Category = require('../models/Category');
 const User = require('../models/User');
 const { ProductStatus } = require('../config/constants');
 const { upload, uploadDir } = require('../middleware/upload');
+const { settleIfNeeded } = require('../services/auctionScheduler');
 
 const router = express.Router();
 
@@ -199,6 +200,7 @@ router.get('/fetch', async (req, res, next) => {
 // GET /api/product/fetch/all?status=...
 router.get('/fetch/all', async (req, res, next) => {
   try {
+    await settleIfNeeded();
     const { status } = req.query;
     const statuses = status ? [status] : ALL_VISIBLE_STATUSES;
     const products = await populateProduct(Product.find({ status: { $in: statuses } }));
@@ -216,6 +218,7 @@ router.get('/fetch/all', async (req, res, next) => {
 // GET /api/product/fetch/seller-wise?sellerId=...&status=...
 router.get('/fetch/seller-wise', async (req, res, next) => {
   try {
+    await settleIfNeeded();
     const { sellerId, status } = req.query;
     if (!sellerId || !mongoose.isValidObjectId(sellerId)) {
       return res.status(400).json({ success: false, responseMessage: 'Seller not found' });
@@ -237,6 +240,7 @@ router.get('/fetch/seller-wise', async (req, res, next) => {
 // GET /api/product/fetch/seller-wise/category-wise?sellerId=...&categoryId=...&status=...
 router.get('/fetch/seller-wise/category-wise', async (req, res, next) => {
   try {
+    await settleIfNeeded();
     const { sellerId, categoryId, status } = req.query;
     if (!sellerId || !categoryId || !mongoose.isValidObjectId(sellerId) || !mongoose.isValidObjectId(categoryId)) {
       return res.status(400).json({ success: false, responseMessage: 'missing input' });
@@ -365,6 +369,7 @@ router.put('/approve/clearance', async (req, res, next) => {
 // GET /api/product/seller/dashboard/analytics?sellerId=...
 router.get('/seller/dashboard/analytics', async (req, res, next) => {
   try {
+    await settleIfNeeded();
     const { sellerId } = req.query;
     if (!sellerId || !mongoose.isValidObjectId(sellerId)) {
       return res.status(400).json({ success: false, responseMessage: 'missing seller id' });

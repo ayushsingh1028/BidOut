@@ -169,7 +169,7 @@ const runTests = async () => {
       category: categoryId,
       quantity: 1,
       status: ProductStatus.AVAILABLE,
-      endDate: String(Date.now() - 1000),
+      endDate: String(Date.now() + 60000),
       seller: sellerId,
     });
 
@@ -214,6 +214,7 @@ const runTests = async () => {
     console.log('PASS: Bid validation & placement');
 
     // 8. Auction settlement & Order creation
+    await Product.findByIdAndUpdate(expiredProduct._id, { endDate: String(Date.now() - 1000) });
     await settleExpiredAuctions();
 
     const settledProduct = await Product.findById(expiredProduct._id);

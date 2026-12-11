@@ -120,4 +120,23 @@ const startAuctionScheduler = () => {
   return setInterval(settleExpiredAuctions, 60000);
 };
 
-module.exports = { startAuctionScheduler, settleExpiredAuctions };
+let lastSettledAt = 0;
+let settlingPromise = null;
+
+const settleIfNeeded = async () => {
+  const now = Date.now();
+  if (now - lastSettledAt < 10000) return;
+  if (settlingPromise) return settlingPromise;
+
+  settlingPromise = settleExpiredAuctions()
+    .then(() => {
+      lastSettledAt = Date.now();
+    })
+    .finally(() => {
+      settlingPromise = null;
+    });
+
+  return settlingPromise;
+};
+
+module.exports = { startAuctionScheduler, settleExpiredAuctions, settleIfNeeded };
