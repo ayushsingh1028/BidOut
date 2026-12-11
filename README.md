@@ -7,10 +7,6 @@ A full-stack **Online Auction & Bidding Platform** built with the **MERN Stack (
 - **Demo Video / Screenshots**:- https://drive.google.com/file/d/1QNuhkOUpYnXhIyKI6vfnBi_hUEnYOLlt/view?usp=sharing
 <img width="959" height="595" alt="Screenshot 2026-12-11 231813" src="https://github.com/user-attachments/assets/55fd3ea4-c3d2-435f-887f-14f847f30a60" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231827" src="https://github.com/user-attachments/assets/a0073e79-39df-478c-a220-d0cff05a192d" />
-<img width="959" height="599" alt="Screenshot 2026-12-11 231842" src="https://github.com/user-attachments/assets/c47ab64e-c309-4587-9f54-ac527773ba91" />
-<img width="959" height="599" alt="Screenshot 2026-12-11 231855" src="https://github.com/user-attachments/assets/dedecbb8-d85d-4748-9820-0b27ccc06f28" />
-<img width="957" height="599" alt="Screenshot 2026-12-11 231906" src="https://github.com/user-attachments/assets/8770a4fc-2e70-4f73-bc98-7862df03f09e" />
-<img width="959" height="599" alt="Screenshot 2026-12-11 231933" src="https://github.com/user-attachments/assets/a4a42393-457f-4438-93cd-aaaedc0e1482" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231954" src="https://github.com/user-attachments/assets/88202d61-d7e0-4cee-abb7-4a9b559c6446" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 232040" src="https://github.com/user-attachments/assets/88c1c52b-3ce3-498c-8962-81e942f8e015" />
 <img width="959" height="596" alt="Screenshot 2026-12-11 232101" src="https://github.com/user-attachments/assets/8fba7f5d-91b6-4929-9093-e524c8500f2e" />
@@ -263,11 +259,16 @@ npm run build
 
 ## Screenshots & Demonstration
 
-> Add screenshots or a short screen recording of your running application here before submitting:
-> - Home Page & Category Mega-Menu
-> - Live / Upcoming / Clearance Auctions
-> - Product Bidding Page & Wallet Top-up
-> - Seller Dashboard Analytics & Order Delivery Tracking
+img width="959" height="595" alt="Screenshot 2026-12-11 231813" src="https://github.com/user-attachments/assets/55fd3ea4-c3d2-435f-887f-14f847f30a60" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 231827" src="https://github.com/user-attachments/assets/a0073e79-39df-478c-a220-d0cff05a192d" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 231842" src="https://github.com/user-attachments/assets/c47ab64e-c309-4587-9f54-ac527773ba91" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 231855" src="https://github.com/user-attachments/assets/dedecbb8-d85d-4748-9820-0b27ccc06f28" />
+<img width="957" height="599" alt="Screenshot 2026-12-11 231906" src="https://github.com/user-attachments/assets/8770a4fc-2e70-4f73-bc98-7862df03f09e" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 231933" src="https://github.com/user-attachments/assets/a4a42393-457f-4438-93cd-aaaedc0e1482" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 231954" src="https://github.com/user-attachments/assets/88202d61-d7e0-4cee-abb7-4a9b559c6446" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 232040" src="https://github.com/user-attachments/assets/88c1c52b-3ce3-498c-8962-81e942f8e015" />
+<img width="959" height="596" alt="Screenshot 2026-12-11 232101" src="https://github.com/user-attachments/assets/8fba7f5d-91b6-4929-9093-e524c8500f2e" />
+<img width="923" height="595" alt="Screenshot 2026-12-11 232120" src="https://github.com/user-attachments/assets/c04b3a41-f911-4857-aaae-d14e3132808a" />
 
 ---
 
