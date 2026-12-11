@@ -74,3 +74,25 @@ code {
 .product-card:hover {
   transform: scale(1.02);
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .dropdown-menu-profile {
+    min-width: 240px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .rounded-card {
+    padding: 1rem 0.5rem;
+    border-radius: 1.25rem;
+  }
+
+  .display-4 {
+    font-size: 1.85rem;
+  }
+}

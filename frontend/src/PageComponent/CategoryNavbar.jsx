@@ -320,6 +320,28 @@ const CategoryNavbar = () => {
                     font-size: 1.5rem;
                     margin: 0;
                 }
+                @media (max-width: 991px) {
+                    .category-navbar-container {
+                        padding: 0 12px;
+                    }
+                    .nav-item-link {
+                        padding: 10px 12px;
+                        font-size: 13px;
+                    }
+                    .mega-menu-overlay {
+                        height: auto;
+                        padding: 24px 20px;
+                        gap: 20px;
+                    }
+                    .mega-column {
+                        padding-right: 16px;
+                    }
+                }
+                @media (max-width: 767px) {
+                    .mega-menu-overlay {
+                        display: none !important;
+                    }
+                }
             `}</style>
 
             <ul className="nav-items-list" onMouseLeave={() => setHoveredCategory(null)}>
