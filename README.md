@@ -1,4 +1,5 @@
 # Online Bidding System — MERN Stack
+#Live link- bidout-chi.vercel.app/
 
 A full-stack **Online Auction & Bidding Platform** built with the **MERN Stack (MongoDB, Express.js, React.js, Node.js)**. The platform enables users to register as Customers, Sellers, or Delivery Personnel, browse live, upcoming, and half-price clearance auctions, place wallet-backed bids in real time, track orders and deliveries, and use AI-powered features including a shopping assistant chatbot, price prediction, and personalized auction recommendations.
 
