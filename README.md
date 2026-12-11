@@ -287,7 +287,7 @@ During development, the **[Code0 VS Code Extension](https://marketplace.visualst
 
 - **Public GitHub Repository**: `
 - **Demo Video / Screenshots**: `
-- <img width="959" height="595" alt="Screenshot 2026-12-11 231813" src="https://github.com/user-attachments/assets/55fd3ea4-c3d2-435f-887f-14f847f30a60" />
+<img width="959" height="595" alt="Screenshot 2026-12-11 231813" src="https://github.com/user-attachments/assets/55fd3ea4-c3d2-435f-887f-14f847f30a60" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231827" src="https://github.com/user-attachments/assets/a0073e79-39df-478c-a220-d0cff05a192d" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231842" src="https://github.com/user-attachments/assets/c47ab64e-c309-4587-9f54-ac527773ba91" />
 <img width="959" height="599" alt="Screenshot 2026-12-11 231855" src="https://github.com/user-attachments/assets/dedecbb8-d85d-4748-9820-0b27ccc06f28" />
