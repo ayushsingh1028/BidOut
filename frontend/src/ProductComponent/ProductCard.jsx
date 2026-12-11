@@ -249,7 +249,7 @@ const ProductCard = (product) => {
         <div className="product-image-wrapper">
           <LiveTimer endDate={product.item.endDate} />
           <img
-            src={product.item.image1?.startsWith("http") ? product.item.image1 : "http://localhost:9090/api/product/" + product.item.image1}
+            src={product.item.image1?.startsWith("http") ? product.item.image1 : "/api/product/" + product.item.image1}
             alt={product.item.name}
             onError={(e) => {
               e.target.onerror = null; 

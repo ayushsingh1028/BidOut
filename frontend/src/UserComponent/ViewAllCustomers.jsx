@@ -20,7 +20,7 @@ const ViewAllCustomers = () => {
 
   const retrieveAllUser = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/user/fetch/role-wise?role=Customer",
+      "/api/user/fetch/role-wise?role=Customer",
       {
         headers: {
           Authorization: "Bearer " + admin_jwtToken,

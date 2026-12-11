@@ -30,7 +30,7 @@ const Product = () => {
 
   const retrieveProduct = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/fetch?productId=" + productId
+      "/api/product/fetch?productId=" + productId
     );
 
     return response.data;
@@ -38,7 +38,7 @@ const Product = () => {
 
   const retrieveCustomer = async (customerId) => {
     const response = await axios.get(
-      "http://localhost:9090/api/user/fetch/user-id?userId=" + customerId
+      "/api/user/fetch/user-id?userId=" + customerId
     );
 
     return response.data;
@@ -77,14 +77,14 @@ const Product = () => {
 
   const retrieveAllLiveProducts = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/fetch/all?status=Available"
+      "/api/product/fetch/all?status=Available"
     );
     console.log(response.data);
     return response.data;
   };
 
   const saveProductOffer = (amount, e) => {
-    fetch("http://localhost:9090/api/product/offer/add", {
+    fetch("/api/product/offer/add", {
       method: "POST",
       headers: {
         Accept: "application/json",

@@ -25,7 +25,7 @@ const ViewSellerDeliveryPerson = () => {
 
   const retrieveAllUser = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/user/fetch/seller/delivery-person?sellerId=" +
+      "/api/user/fetch/seller/delivery-person?sellerId=" +
         seller.id,
       {
         headers: {
@@ -39,7 +39,7 @@ const ViewSellerDeliveryPerson = () => {
 
   const deleteDelivery = (userId, e) => {
     fetch(
-      "http://localhost:9090/api/user/delete/seller/delivery-person?deliveryId=" +
+      "/api/user/delete/seller/delivery-person?deliveryId=" +
         userId,
       {
         method: "DELETE",

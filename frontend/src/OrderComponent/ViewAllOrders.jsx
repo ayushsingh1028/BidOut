@@ -29,7 +29,7 @@
 
 //   const retrieveAllorders = async () => {
 //     const response = await axios.get(
-//       "http://localhost:9090/api/order/fetch/all",
+//       "/api/order/fetch/all",
 //       {
 //         headers: {
 //           Authorization: "Bearer " + admin_jwtToken,
@@ -42,7 +42,7 @@
 
 //   const retrieveOrdersById = async () => {
 //     const response = await axios.get(
-//       "http://localhost:9090/api/order/fetch?orderId=" + orderId
+//       "/api/order/fetch?orderId=" + orderId
 //     );
 //     console.log(response.data);
 //     return response.data;
@@ -194,7 +194,7 @@
 //                                 <div style={{ width: "50px", height: "50px", borderRadius: "0.5rem", overflow: "hidden", boxShadow: "0 2px 6px rgba(0,0,0,0.1)" }}>
 //                                   <img
 //                                     src={
-//                                       "http://localhost:9090/api/product/" +
+//                                       "/api/product/" +
 //                                       order.product.image1
 //                                     }
 //                                     className="img-fluid"
@@ -326,7 +326,7 @@ const ViewAllOrders = () => {
 
   const retrieveAllorders = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/order/fetch/all",
+      "/api/order/fetch/all",
       {
         headers: {
           Authorization: "Bearer " + admin_jwtToken,
@@ -339,7 +339,7 @@ const ViewAllOrders = () => {
 
   const retrieveOrdersById = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/order/fetch?orderId=" + orderId
+      "/api/order/fetch?orderId=" + orderId
     );
     console.log(response.data);
     return response.data;
@@ -575,7 +575,7 @@ const ViewAllOrders = () => {
                               </td>
                               <td className="align-middle">
                                 <img
-                                  src={"http://localhost:9090/api/product/" + order.product.image1}
+                                  src={"/api/product/" + order.product.image1}
                                   alt="product"
                                   style={{ width: "50px", height: "50px", borderRadius: "8px", objectFit: "cover", boxShadow: '0 2px 6px rgba(0,0,0,0.1)' }}
                                 />

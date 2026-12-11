@@ -77,14 +77,14 @@ const UserProfile = () => {
 
     const fetchTransactions = async () => {
         try {
-            const response = await axios.get(`http://localhost:9090/api/wallet/transaction/fetch?userId=${user.id}`);
+            const response = await axios.get(`/api/wallet/transaction/fetch?userId=${user.id}`);
             if (response.data.success) setMyTransactions(response.data.transactions);
         } catch (e) { console.error("Error fetching transactions", e); }
     };
 
     const fetchOrders = async () => {
         try {
-            const response = await axios.get(`http://localhost:9090/api/order/fetch/user-wise?userId=${user.id}`, {
+            const response = await axios.get(`/api/order/fetch/user-wise?userId=${user.id}`, {
                 headers: { Authorization: `Bearer ${jwtToken}` }
             });
             if (response.data) setOrders(response.data.orders);
@@ -93,14 +93,14 @@ const UserProfile = () => {
 
     const fetchBids = async () => {
         try {
-            const response = await axios.get(`http://localhost:9090/api/product/offer/fetch/user?userId=${user.id}`);
+            const response = await axios.get(`/api/product/offer/fetch/user?userId=${user.id}`);
             if (response.data) setMyOffers(response.data.offers);
         } catch (e) { console.error("Error fetching bids", e); }
     };
 
     const fetchWalletBalance = async () => {
         try {
-            const response = await axios.get(`http://localhost:9090/api/user/fetch/user-id?userId=${user.id}`, {
+            const response = await axios.get(`/api/user/fetch/user-id?userId=${user.id}`, {
                 headers: { Authorization: `Bearer ${jwtToken}` }
             });
             if (response.data.success) {
@@ -127,7 +127,7 @@ const UserProfile = () => {
     };
 
     const deleteProductOffer = (offerId) => {
-        fetch(`http://localhost:9090/api/product/offer/id?offerId=${offerId}`, {
+        fetch(`/api/product/offer/id?offerId=${offerId}`, {
             method: "DELETE",
             headers: {
                 Accept: "application/json",
@@ -162,7 +162,7 @@ const UserProfile = () => {
                 pincode: formData.address.pincode ? parseInt(formData.address.pincode) : 0
             };
 
-            const res = await axios.put("http://localhost:9090/api/user/update/profile", updateRequest, {
+            const res = await axios.put("/api/user/update/profile", updateRequest, {
                 headers: { Authorization: `Bearer ${jwtToken}` }
             });
 
@@ -219,7 +219,7 @@ const UserProfile = () => {
         }
         setLoading(true);
         try {
-            const orderRes = await axios.post("http://localhost:9090/api/payment/create-order", { userId: user.id, amount }, {
+            const orderRes = await axios.post("/api/payment/create-order", { userId: user.id, amount }, {
                 headers: { Authorization: `Bearer ${jwtToken}` }
             });
             const { razorpayOrderId, amount: rzpAmount, currency, keyId } = orderRes.data;
@@ -227,7 +227,7 @@ const UserProfile = () => {
                 key: keyId, amount: rzpAmount, currency, name: "Bidding System",
                 description: "Add Money to Wallet", order_id: razorpayOrderId,
                 handler: async (response) => {
-                    const verifyRes = await axios.post("http://localhost:9090/api/payment/verify-payment", {
+                    const verifyRes = await axios.post("/api/payment/verify-payment", {
                         userId: user.id, amount, razorpayOrderId: response.razorpay_order_id,
                         razorpayPaymentId: response.razorpay_payment_id, razorpaySignature: response.razorpay_signature
                     }, { headers: { Authorization: `Bearer ${jwtToken}` } });
@@ -747,7 +747,7 @@ const UserProfile = () => {
                                                 <tr key={order?.orderId}>
                                                     <td>
                                                         <div className="d-flex align-items-center gap-3">
-                                                            <img src={`http://localhost:9090/api/product/${order?.product?.image1}`} width="50" height="50" className="rounded shadow-sm" alt="img" />
+                                                            <img src={`/api/product/${order?.product?.image1}`} width="50" height="50" className="rounded shadow-sm" alt="img" />
                                                             <span className="fw-600">{order?.product?.name}</span>
                                                         </div>
                                                     </td>
@@ -782,7 +782,7 @@ const UserProfile = () => {
                                                 <tr key={offer?.id}>
                                                     <td>
                                                         <div className="d-flex align-items-center gap-3">
-                                                            <img src={`http://localhost:9090/api/product/${offer?.product?.image1}`} width="50" height="50" className="rounded shadow-sm" alt="img" />
+                                                            <img src={`/api/product/${offer?.product?.image1}`} width="50" height="50" className="rounded shadow-sm" alt="img" />
                                                             <span className="fw-600">{offer?.product?.name}</span>
                                                         </div>
                                                     </td>

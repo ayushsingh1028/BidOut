@@ -11,7 +11,7 @@ const ProductOffers = () => {
 
   const retrieveAllOffers = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/offer/fetch/product?productId=" +
+      "/api/product/offer/fetch/product?productId=" +
         productId
     );
     return response.data;

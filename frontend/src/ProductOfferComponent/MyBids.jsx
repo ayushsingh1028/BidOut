@@ -23,14 +23,14 @@ const MyBids = () => {
 
   const retrieveMyOffers = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/offer/fetch/user?userId=" + user.id
+      "/api/product/offer/fetch/user?userId=" + user.id
     );
     console.log(response.data);
     return response.data;
   };
 
   const deleteProductOffer = (offerId, e) => {
-    fetch("http://localhost:9090/api/product/offer/id?offerId=" + offerId, {
+    fetch("/api/product/offer/id?offerId=" + offerId, {
       method: "DELETE",
       headers: {
         Accept: "application/json",
@@ -291,7 +291,7 @@ const MyBids = () => {
                         <td>
                           <img
                             src={
-                              "http://localhost:9090/api/product/" +
+                              "/api/product/" +
                               myOffer.product.image1
                             }
                             className="img-fluid product-img-bids"

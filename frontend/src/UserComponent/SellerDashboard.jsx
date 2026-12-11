@@ -28,7 +28,7 @@ const SellerDashboard = () => {
       try {
         console.log("Seller Info from Session:", seller);
         const response = await axios.get(
-          `http://localhost:9090/api/product/seller/dashboard/analytics?sellerId=${seller.id}`
+          `/api/product/seller/dashboard/analytics?sellerId=${seller.id}`
         );
         console.log("Analytics Response:", response.data);
         if (response.data && response.data.success) {

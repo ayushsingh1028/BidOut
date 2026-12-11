@@ -19,7 +19,7 @@ const UpdateProductForm = () => {
 
   const retrieveAllCategories = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/category/fetch/all"
+      "/api/category/fetch/all"
     );
     return response.data;
   };
@@ -78,7 +78,7 @@ const UpdateProductForm = () => {
       updatedProduct.endDate = updatedEndDateInMillis;
     }
 
-    fetch("http://localhost:9090/api/product/update/detail", {
+    fetch("/api/product/update/detail", {
       method: "PUT",
       headers: {
         Accept: "application/json",
@@ -113,7 +113,7 @@ const UpdateProductForm = () => {
     formData.append("id", product.id);
 
     axios
-      .put("http://localhost:9090/api/product/update/image", formData, {
+      .put("/api/product/update/image", formData, {
         headers: { Authorization: "Bearer " + seller_jwtToken },
       })
       .then((resp) => {

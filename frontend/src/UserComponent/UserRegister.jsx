@@ -57,7 +57,7 @@ const UserRegister = () => {
       role: user.role,
     };
 
-    fetch("http://localhost:9090/api/user/google-login", {
+    fetch("/api/user/google-login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -99,7 +99,7 @@ const UserRegister = () => {
       // jwtToken = sessionStorage.getItem("seller-jwtToken"); // Use bank's JWT token for customer register
     }
 
-    fetch("http://localhost:9090/api/user/register", {
+    fetch("/api/user/register", {
       method: "POST",
       headers: {
         Accept: "application/json",

@@ -9,7 +9,7 @@ const ClearanceAuctions = () => {
   useEffect(() => {
     const fetchClearance = async () => {
       try {
-        const response = await axios.get("http://localhost:9090/api/product/fetch/all?status=Clearance");
+        const response = await axios.get("/api/product/fetch/all?status=Clearance");
         if (response.data && response.data.products) {
           setProducts(response.data.products);
         }

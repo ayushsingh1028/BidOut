@@ -66,7 +66,7 @@ const UserLoginForm = () => {
       role: loginRequest.role,
     };
 
-    fetch("http://localhost:9090/api/user/google-login", {
+    fetch("/api/user/google-login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -110,7 +110,7 @@ const UserLoginForm = () => {
       return;
     }
 
-    fetch("http://localhost:9090/api/user/register", {
+    fetch("/api/user/register", {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -138,7 +138,7 @@ const UserLoginForm = () => {
   };
 
   const loginAction = (e) => {
-    fetch("http://localhost:9090/api/user/login", {
+    fetch("/api/user/login", {
       method: "POST",
       headers: {
         Accept: "application/json",

@@ -16,7 +16,7 @@ const CategoryNavbar = () => {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response = await axios.get("http://localhost:9090/api/category/fetch/all");
+                const response = await axios.get("/api/category/fetch/all");
                 if (response.data && response.data.categories) {
                     const filtered = response.data.categories.filter(c => c.name !== "Automobiles");
                     setCategories(filtered);

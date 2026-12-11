@@ -33,7 +33,7 @@ const MyWallet = () => {
   const fetchWalletBalance = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:9090/api/user/fetch/user-id?userId=${user.id}`,
+        `/api/user/fetch/user-id?userId=${user.id}`,
         {
           headers: {
             Authorization: `Bearer ${customer_jwtToken}`,
@@ -62,7 +62,7 @@ const MyWallet = () => {
     try {
       // Step 1: Create Order in Backend
       const orderRes = await axios.post(
-        "http://localhost:9090/api/payment/create-order",
+        "/api/payment/create-order",
         {
           userId: user.id,
           amount: amount,
@@ -88,7 +88,7 @@ const MyWallet = () => {
           try {
             // Step 3: Verify Payment in Backend
             const verifyRes = await axios.post(
-              "http://localhost:9090/api/payment/verify-payment",
+              "/api/payment/verify-payment",
               {
                 userId: user.id,
                 amount: amount,

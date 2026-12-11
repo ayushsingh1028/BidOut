@@ -32,7 +32,7 @@ const ViewSellerProducts = () => {
 
   const retrieveAllProducts = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/fetch/seller-wise?sellerId=" +
+      "/api/product/fetch/seller-wise?sellerId=" +
         seller.id +
         "&status=" +
         status
@@ -43,7 +43,7 @@ const ViewSellerProducts = () => {
 
   const approveClearance = (productId) => {
     fetch(
-      "http://localhost:9090/api/product/approve/clearance?productId=" +
+      "/api/product/approve/clearance?productId=" +
         productId +
         "&sellerId=" +
         seller.id,
@@ -80,7 +80,7 @@ const ViewSellerProducts = () => {
 
   const deleteProduct = (productId, e) => {
     fetch(
-      "http://localhost:9090/api/product/delete?productId=" +
+      "/api/product/delete?productId=" +
         productId +
         "&sellerId=" +
         seller.id,
@@ -263,7 +263,7 @@ const ViewSellerProducts = () => {
                                 <div className="position-relative" style={{ width: "70px", height: "70px", borderRadius: "0.75rem", overflow: "hidden", boxShadow: "0 2px 8px rgba(0,0,0,0.1)" }}>
                                   <img
                                     src={
-                                      "http://localhost:9090/api/product/" +
+                                      "/api/product/" +
                                       product.image1
                                     }
                                     className="img-fluid"

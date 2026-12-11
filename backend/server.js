@@ -3,7 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
-const { startAuctionScheduler } = require('./services/auctionScheduler');
+const { startAuctionScheduler, settleExpiredAuctions } = require('./services/auctionScheduler');
 
 const userRoutes = require('./routes/userRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
@@ -20,7 +20,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
+    origin: process.env.CORS_ORIGIN || true,
     credentials: true,
   })
 );
@@ -29,6 +29,25 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({ status: 'ok', service: 'online-bidding-system-mern' });
+});
+
+// Ensure MongoDB is connected in serverless environments (e.g. Vercel)
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get('/api/cron/settle', async (_req, res, next) => {
+  try {
+    await settleExpiredAuctions();
+    res.status(200).json({ success: true, message: 'Expired auctions settled' });
+  } catch (err) {
+    next(err);
+  }
 });
 
 app.use('/api/user', userRoutes);

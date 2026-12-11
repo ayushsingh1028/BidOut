@@ -31,12 +31,12 @@ const AdminDashboard = () => {
         try {
             const [ordersRes, productsRes, customersRes, deliveryRes, categoriesRes, transactionsRes] = 
                 await Promise.allSettled([
-                    axios.get("http://localhost:9090/api/order/fetch/all", authHeaders),
-                    axios.get("http://localhost:9090/api/product/fetch/all"),
-                    axios.get("http://localhost:9090/api/user/fetch/role-wise?role=Customer", authHeaders),
-                    axios.get("http://localhost:9090/api/user/fetch/role-wise?role=Delivery", authHeaders),
-                    axios.get("http://localhost:9090/api/category/fetch/all"),
-                    axios.get("http://localhost:9090/api/wallet/transaction/fetch/all"),
+                    axios.get("/api/order/fetch/all", authHeaders),
+                    axios.get("/api/product/fetch/all"),
+                    axios.get("/api/user/fetch/role-wise?role=Customer", authHeaders),
+                    axios.get("/api/user/fetch/role-wise?role=Delivery", authHeaders),
+                    axios.get("/api/category/fetch/all"),
+                    axios.get("/api/wallet/transaction/fetch/all"),
                 ]);
 
             const orders = ordersRes.status === "fulfilled" ? (ordersRes.value.data?.orders || []) : [];

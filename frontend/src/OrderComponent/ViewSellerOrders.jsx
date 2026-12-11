@@ -50,7 +50,7 @@ const ViewSellerOrders = () => {
 
   const retrieveAllorders = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/order/fetch/seller-wise?sellerId=" + seller.id,
+      "/api/order/fetch/seller-wise?sellerId=" + seller.id,
       {
         headers: {
           Authorization: "Bearer " + seller_jwtToken,
@@ -63,7 +63,7 @@ const ViewSellerOrders = () => {
 
   const retrieveAllUser = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/user/fetch/seller/delivery-person?sellerId=" +
+      "/api/user/fetch/seller/delivery-person?sellerId=" +
         seller.id,
       {
         headers: {
@@ -77,7 +77,7 @@ const ViewSellerOrders = () => {
 
   const retrieveOrdersById = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/order/fetch?orderId=" + orderId
+      "/api/order/fetch?orderId=" + orderId
     );
     console.log(response.data);
     return response.data;
@@ -102,7 +102,7 @@ const ViewSellerOrders = () => {
   const assignToDelivery = (orderId, e) => {
     let data = { orderId: assignOrderId, deliveryId: deliveryPersonId };
 
-    fetch("http://localhost:9090/api/order/assign/delivery-person", {
+    fetch("/api/order/assign/delivery-person", {
       method: "PUT",
       headers: {
         Accept: "application/json",
@@ -394,7 +394,7 @@ const ViewSellerOrders = () => {
                       <td>
                         <img
                           src={
-                            "http://localhost:9090/api/product/" +
+                            "/api/product/" +
                             order?.product?.image1
                           }
                           className="img-fluid product-img-premium"

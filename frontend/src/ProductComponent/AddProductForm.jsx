@@ -13,7 +13,7 @@ const AddProductForm = () => {
 
   const retrieveAllCategories = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/category/fetch/all"
+      "/api/category/fetch/all"
     );
     return response.data;
   };
@@ -71,7 +71,7 @@ const AddProductForm = () => {
     const categoryName = cat ? cat.name : "General";
 
     try {
-      const response = await axios.post("http://localhost:9090/api/ai/predict-price", {
+      const response = await axios.post("/api/ai/predict-price", {
         name: product.name,
         description: product.description,
         category: categoryName
@@ -132,7 +132,7 @@ const AddProductForm = () => {
     formData.append("status", status);
 
     axios
-      .post("http://localhost:9090/api/product/add", formData, {
+      .post("/api/product/add", formData, {
         headers: {
           Authorization: "Bearer " + seller_jwtToken,
         },

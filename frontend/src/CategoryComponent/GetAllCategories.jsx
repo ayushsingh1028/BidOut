@@ -7,7 +7,7 @@ const GetAllCategories = () => {
 
   const retrieveAllCategories = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/category/fetch/all?start=0&count=12"
+      "/api/category/fetch/all?start=0&count=12"
     );
     return response.data;
   };

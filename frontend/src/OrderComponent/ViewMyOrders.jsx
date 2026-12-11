@@ -22,7 +22,7 @@ const ViewMyOrders = () => {
 
   const retrieveCart = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/order/fetch/user-wise?userId=" + user.id,
+      "/api/order/fetch/user-wise?userId=" + user.id,
       {
         headers: {
           Authorization: "Bearer " + customer_jwtToken,
@@ -243,7 +243,7 @@ const ViewMyOrders = () => {
                         <td>
                           <img
                             src={
-                              "http://localhost:9090/api/product/" +
+                              "/api/product/" +
                               order.product.image1
                             }
                             className="img-fluid product-img-orders"

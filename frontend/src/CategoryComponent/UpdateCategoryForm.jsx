@@ -17,7 +17,7 @@ const UpdateCategoryForm = () => {
   const saveCategory = (e) => {
     let data = { id, name, description };
 
-    fetch("http://localhost:9090/api/category/update", {
+    fetch("/api/category/update", {
       method: "PUT",
       headers: {
         Accept: "application/json",

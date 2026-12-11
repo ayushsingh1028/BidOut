@@ -96,7 +96,7 @@ const UpcomingAuctions = () => {
   useEffect(() => {
     const fetchUpcoming = async () => {
       try {
-        const response = await fetch("http://localhost:9090/api/product/fetch/all?status=Upcoming");
+        const response = await fetch("/api/product/fetch/all?status=Upcoming");
         const data = await response.json();
         if (data && data.products) {
           setUpcomingAuctions(data.products);
@@ -207,7 +207,7 @@ const UpcomingAuctions = () => {
                 >
                   <div className="position-relative overflow-hidden">
                     <img 
-                      src={auction.isDummy ? auction.customImage : `http://localhost:9090/api/product/${auction.image1}`} 
+                      src={auction.isDummy ? auction.customImage : `/api/product/${auction.image1}`} 
                       className="card-img-top auction-img" 
                       alt={auction.name} 
                     />

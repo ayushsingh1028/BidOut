@@ -18,7 +18,7 @@ const ViewAllProducts = () => {
 
   const retrieveAllProducts = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/product/fetch/all?status="
+      "/api/product/fetch/all?status="
     );
     console.log(response.data);
     return response.data;
@@ -167,7 +167,7 @@ const ViewAllProducts = () => {
                         <td>
                           <img
                             src={
-                              "http://localhost:9090/api/product/" +
+                              "/api/product/" +
                               product.image1
                             }
                             className="img-fluid product-img-all"

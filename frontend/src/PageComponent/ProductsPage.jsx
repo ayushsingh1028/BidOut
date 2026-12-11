@@ -22,17 +22,17 @@ const ProductsPage = () => {
         if (categoryId == null && searchText === "") {
           // Fetch all products
           response = await axios.get(
-            `http://localhost:9090/api/product/fetch/all?status=Available`
+            `/api/product/fetch/all?status=Available`
           );
         } else if (searchText) {
           // Fetch products by name
           response = await axios.get(
-            `http://localhost:9090/api/product/search?productName=${searchText}`
+            `/api/product/search?productName=${searchText}`
           );
         } else {
           // Fetch products by category
           response = await axios.get(
-            `http://localhost:9090/api/product/fetch/category-wise?categoryId=${categoryId}`
+            `/api/product/fetch/category-wise?categoryId=${categoryId}`
           );
         }
         

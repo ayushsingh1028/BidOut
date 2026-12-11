@@ -15,7 +15,7 @@ const AdminRegisterForm = () => {
   };
 
   const registerAdmin = (e) => {
-    fetch("http://localhost:9090/api/user/admin/register", {
+    fetch("/api/user/admin/register", {
       method: "POST",
       headers: {
         Accept: "application/json",

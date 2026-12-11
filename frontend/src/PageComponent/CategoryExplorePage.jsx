@@ -141,7 +141,7 @@ const CategoryExplorePage = () => {
             try {
                 setLoading(true);
                 const response = await axios.get(
-                    `http://localhost:9090/api/product/fetch/category-wise?categoryId=${categoryId}`
+                    `/api/product/fetch/category-wise?categoryId=${categoryId}`
                 );
                 
                 const apiProducts = response.data.products || [];

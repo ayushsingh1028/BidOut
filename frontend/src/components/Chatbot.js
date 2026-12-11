@@ -41,7 +41,7 @@ const Chatbot = () => {
       // In a real app, you'd pull this from LocalStorage or Redux
       const userRole = localStorage.getItem("userRole") || "guest";
 
-      const response = await axios.post("http://localhost:9090/api/chatbot/ask", {
+      const response = await axios.post("/api/chatbot/ask", {
         user_query: userMessage.text,
         user_role: userRole,
         current_page: currentPage

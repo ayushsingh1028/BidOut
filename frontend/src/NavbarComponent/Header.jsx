@@ -19,7 +19,7 @@ const Header = () => {
 
   const retrieveAllCategories = async () => {
     const response = await axios.get(
-      "http://localhost:9090/api/category/fetch/all"
+      "/api/category/fetch/all"
     );
     return response.data;
   };
