@@ -263,6 +263,8 @@ npm run build
 ## AI Development Experience (Code0 VS Code Extension)
 
 During development, the **[Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)** was used inside VS Code to accelerate architecture design, API implementation, MongoDB integration, UI fixes, and testing. Below are 5 specific development activities where Code0 was used:
+<img width="959" height="599" alt="Screenshot 2026-12-11 231050" src="https://github.com/user-attachments/assets/7094a07a-dbf4-4efb-b8e0-52109b5b3935" />
+<img width="959" height="599" alt="Screenshot 2026-12-11 230938" src="https://github.com/user-attachments/assets/cbdda45d-047d-48b3-9468-7e589b44ab28" />
 
 1. **Activity 1 — Application Architecture & Backend-to-MERN Migration Mapping**
    - *How Code0 helped*: Used Code0 to analyze the existing application's domain entities, role-based access rules (`Admin`, `Seller`, `Customer`, `Delivery`), and REST endpoint contracts so they could be cleanly mapped into a modular Node.js/Express.js + Mongoose architecture.
